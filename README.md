@@ -1,4 +1,9 @@
 
+---
+
+## SEAL-Smart-Enhanced-Assistive-Locomotion
+
+```md
 # SEAL: Smart Enhanced Assistive Locomotion
 
 SEAL은 초음파 센서, 라인 센서, 블루투스 통신, DC 모터 제어를 기반으로 한 스마트 보조 이동 로봇 프로젝트입니다.  
