@@ -1,4 +1,3 @@
-# SEAL-Smart-Enhanced-Assistive-Locomotion
 
 # SEAL: Smart Enhanced Assistive Locomotion
 
