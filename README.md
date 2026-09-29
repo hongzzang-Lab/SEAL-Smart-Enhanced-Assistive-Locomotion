@@ -17,6 +17,14 @@
 
 ---
 
+## 📷 Demo
+
+<p align="center">
+  <img src="assets/seal-control-demo.jpg" alt="SEAL 로봇 실물과 블루투스 코스 선택 화면" width="480" />
+</p>
+
+---
+
 ## ✨ Main Features
 
 - Bluetooth 기반 코스 선택 명령 수신
