@@ -1,5 +1,5 @@
 # SEAL Demo Gallery
 
-## 로봇 실물과 블루투스 코스 선택
+## Robot Prototype and Bluetooth Course Selection
 
-![SEAL 로봇 실물과 블루투스 코스 선택 화면](seal-control-demo.jpg)
+![The assembled SEAL robot and the phone interface for selecting a course](seal-control-demo.jpg)

@@ -2,46 +2,47 @@
 
 ![Controller: Arduino](https://img.shields.io/badge/Controller-Arduino-238636.svg) ![Input: Bluetooth](https://img.shields.io/badge/Input-Bluetooth-0969da.svg) ![Drive: DC Motor PWM](https://img.shields.io/badge/Drive-DC%20Motor%20PWM-8250df.svg)
 
-#### 블루투스로 A/B 코스를 선택하면 라인 센서와 거리 센서로 주행하는 Arduino 로봇입니다.
 
-> *휴대폰에서 코스를 선택하면 주행이 시작됩니다.* SEAL은 바닥 라인과 전후방 거리를 읽어 모터 동작을 결정합니다.
+#### An Arduino robot that follows a Bluetooth-selected course using line and distance sensors.
+
+> *Pick a course on your phone to start the run.* SEAL reads the floor line and measures clearance ahead and behind to control its motors.
 
 ## Demo Links
 
 <p align="center">
-  <a href="results/gallery.md"><b>로봇 실물·제어 화면</b></a> &nbsp;·&nbsp;
-  <a href="#pipeline"><b>동작 흐름</b></a> &nbsp;·&nbsp;
-  <a href="#installation"><b>하드웨어 설정</b></a>
+  <a href="results/gallery.md"><b>Robot and controller</b></a> &nbsp;·&nbsp;
+  <a href="#pipeline"><b>Pipeline</b></a> &nbsp;·&nbsp;
+  <a href="#installation"><b>Hardware setup</b></a>
 </p>
 
 ## Abstract
 
-SEAL은 블루투스 명령을 받는 Arduino 주행 로봇입니다. 두 라인 센서로 주행 방향을 판단하고, 전방과 후방 초음파 거리로 주행 상태를 확인해 DC 모터를 제어합니다.
+SEAL receives course commands over Bluetooth. Two line sensors guide steering, and front and rear ultrasonic readings feed into the DC motor control logic.
 
 ## Pipeline
 
-**Command:** Bluetooth 9600 baud → `a` 또는 `b` → 코스 선택
+**Command:** Bluetooth at 9600 baud → `a` or `b` → course selection
 
-**Sensing:** 좌·우 라인 센서 + 전·후방 초음파 거리 → 주행 상태 판단
+**Sensing:** Left and right line sensors + front and rear ultrasonic readings → driving decision
 
-**Actuation:** 직진·좌회전·우회전·후진·정지 → DC 모터 PWM
+**Actuation:** Forward, turn left, turn right, reverse, or stop → DC motor PWM
 
-Details: [통합 스케치](src/seal_main/sketch_submain.ino) · [코스 선택 테스트](tests/integrated/course_selection_integrated_test.ino)
+Details: [integrated sketch](src/seal_main/sketch_submain.ino) · [course selection test](tests/integrated/course_selection_integrated_test.ino)
 
 ## Demo Results
 
-[데모 갤러리](results/gallery.md)에서 제작한 로봇과 휴대폰의 블루투스 코스 선택 화면을 함께 볼 수 있습니다.
+The [demo gallery](results/gallery.md) shows the assembled robot and the phone interface used to select a course over Bluetooth.
 
 ## Installation
 
-Arduino IDE에서 [통합 스케치](src/seal_main/sketch_submain.ino)를 열고 보드와 포트를 선택해 업로드합니다. 스케치의 핀 배치는 아래와 같습니다.
+Open the [integrated sketch](src/seal_main/sketch_submain.ino) in the Arduino IDE, select your board and port, and upload it. The sketch uses the following pin assignments.
 
-| 신호 | Arduino 핀 |
+| Signal | Arduino pins |
 | --- | --- |
 | Bluetooth RX / TX | D7 / D8 |
-| 전방 초음파 TRIG / ECHO | D12 / D13 |
-| 후방 초음파 TRIG / ECHO | D10 / D9 |
-| 좌 / 우 라인 센서 | A4 / A3 |
-| 좌 / 우 모터 PWM | D11·D6 / D3·D5 |
+| Front ultrasonic TRIG / ECHO | D12 / D13 |
+| Rear ultrasonic TRIG / ECHO | D10 / D9 |
+| Left / right line sensors | A4 / A3 |
+| Left / right motor PWM | D11 and D6 / D3 and D5 |
 
-[블루투스](tests/bluetooth/) · [센서](tests/sensors/) · [모터](tests/motors/) 테스트 스케치를 사용해 각 모듈의 입출력을 확인할 수 있습니다.
+The [Bluetooth](tests/bluetooth/), [sensor](tests/sensors/), and [motor](tests/motors/) sketches let you check each module independently.
