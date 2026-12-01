@@ -1,73 +1,32 @@
-<div align="center">
+# SEAL | Smart Enhanced Assistive Locomotion
 
-## 🤖 SEAL-Smart-Enhanced-Assistive-Locomotion
+#### 블루투스로 선택한 코스를 따라가는 Arduino 기반 주행 로봇
 
-# SEAL: Smart Enhanced Assistive Locomotion
+`Arduino` · `Bluetooth` · `Ultrasonic` · `DC motor PWM`
 
-블루투스 코스 명령 · 라인 센서 주행 · 전후방 초음파 거리 감지 · DC 모터 제어
+[데모 갤러리](results/gallery.md) · [동작 흐름](#pipeline) · [저장소 구성](#repository-layout)
 
-</div>
+## Overview
 
----
+SEAL은 블루투스로 A/B 코스 선택 명령을 받아 주행합니다. 라인 센서로 바닥의 라인을 감지하고, 전후방 초음파 센서와 DC 모터를 사용해 주행 상태를 제어합니다.
 
-## 🧭 Project Overview
+## Pipeline
 
-**Controller:** Arduino · **Input:** Bluetooth 명령, 라인 센서, 전후방 초음파 센서  
-**Control flow:** A/B 코스 선택 → 라인 주행 → 거리 기반 장애물·도착 판정
+| 단계 | 처리 |
+| --- | --- |
+| 명령 수신 | 블루투스로 A/B 코스 선택 |
+| 라인 주행 | 라인 센서 입력에 따라 모터 방향과 PWM 제어 |
+| 거리 감지 | 전방 거리로 장애물 및 도착 상태를 판단하고 후방 거리도 확인 |
 
----
+## Results
 
-## 📷 Demo
+로봇 실물과 블루투스 코스 선택 화면은 [데모 갤러리](results/gallery.md)에서 볼 수 있습니다.
 
-<p align="center">
-  <img src="assets/seal-control-demo.jpg" alt="SEAL 로봇 실물과 블루투스 코스 선택 화면" width="480" />
-</p>
+## Repository Layout
 
----
-
-## ✨ Main Features
-
-- Bluetooth 기반 코스 선택 명령 수신
-- 전방 초음파 센서를 이용한 장애물 및 도착 거리 감지
-- 후방 초음파 센서를 이용한 거리 상태 확인
-- DC 모터 PWM 제어
-- A/B 코스 선택 주행
-- 라인 센서 기반 감지 상태 확인
-- 기능별 센서 및 모터 테스트 코드 구성
-
----
-
-## 🧩 Hardware Components
-
-| Component | Purpose |
-|---|---|
-| Arduino Board | Main controller |
-| Ultrasonic Sensor | Front/back distance measurement |
-| Bluetooth Module | Wireless command input |
-| DC Motor | Robot movement |
-| Motor Driver | Motor direction and PWM control |
-| Line Sensor | Line detection and path sensing |
-
----
-
-## 📁 Directory Structure
-
-```text
-SEAL-Smart-Enhanced-Assistive-Locomotion/
-│
-├─ tests/
-│   ├─ bluetooth/
-│   │   └─ front_distance_bluetooth_test.ino
-│   │
-│   ├─ integrated/
-│   │   └─ course_selection_integrated_test.ino
-│   │
-│   ├─ motors/
-│   │   └─ forward_motor_test.ino
-│   │
-│   └─ sensors/
-│       ├─ front_back_distance_sensor_test.ino
-│       └─ line_sensor_motor_test.ino
-│
-└─ README.md
-```
+| 경로 | 내용 |
+| --- | --- |
+| [`src/seal_main/`](src/seal_main/) | 통합 주행 스케치 |
+| [`tests/integrated/`](tests/integrated/) | 코스 선택 통합 테스트 |
+| [`tests/bluetooth/`](tests/bluetooth/) | 블루투스와 전방 거리 센서 테스트 |
+| [`tests/motors/`](tests/motors/) · [`tests/sensors/`](tests/sensors/) | 모터, 초음파 및 라인 센서 테스트 |
